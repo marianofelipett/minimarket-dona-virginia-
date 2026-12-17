@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimarket Doña Virginia</title>
+<meta name="claude:search" content="Sitio web de un minimarket de barrio familiar en Panimávida, Chile. Muestra lo que vende, sus servicios, horario, correo, Facebook con aviso de abierto o cerrado, opiniones de clientes, ubicación y botones para escribir por WhatsApp o llamar. Estilo de letrero de almacén, en amarillo, azul y rojo, con fotos del local.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#0b1438);
+--ink:light-dark(#14204a,#f4f1e6);
+--soft:light-dark(#4a5375,#b9c0dc);
+--sun:#ffc928;
+--blue:light-dark(#173aa8,#8fb0ff);
+--navy:#0e1d5c;
+--red:#d8261c;
+--card:light-dark(#fff,#13205a);
+--line:light-dark(#ecdfbf,#24357a);
+--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:.4em}
+h3{font-size:22px}
+p{margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:0}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wa{background:var(--wa);color:#fff}
+.call{background:var(--navy);color:#fff}
+.go{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* barra superior */
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+header .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.logo{font:800 22px/1 "Baloo 2",system-ui,sans-serif;text-decoration:none;color:#fff;white-space:nowrap}
+.logo b{color:var(--sun)}.logo{display:flex;align-items:center;gap:10px}.logo img{border-radius:50%;width:40px;height:40px;object-fit:cover}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:700;font-size:15px}
+nav a:hover{background:#ffffff1f}
+@media(max-width:700px){nav{display:none}}
+
+/* portada */
+.hero{background:var(--sun);color:var(--navy);padding-top:clamp(24px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,80px);letter-spacing:-.01em}
+.hero .lead{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:16px 0 22px}
+.status{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;margin-bottom:18px}
+.dot{width:12px;height:12px;border-radius:50%;background:#999}
+.open .dot{background:var(--wa)}.closed .dot{background:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.since{font:800 15px "Baloo 2",sans-serif;background:var(--red);color:#fff;display:inline-block;padding:4px 14px;border-radius:6px;margin-bottom:14px}
+.photo{position:relative;border-radius:22px 22px 0 0;overflow:hidden;align-self:end;box-shadow:0 -6px 0 #0e1d5c22}
+.photo img{width:100%;aspect-ratio:1;max-height:72vh;object-fit:cover;object-position:center 80%}
+.photo figcaption{position:absolute;left:14px;bottom:14px;background:#0e1d5ccc;color:#fff;padding:6px 12px;border-radius:8px;font-size:14px}
+.awning{height:22px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,#fff 44px 88px);border-radius:0 0 22px 22px/0 0 18px 18px}
+
+
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.photo img{aspect-ratio:4/3;object-position:center 85%}}
+/* rubros */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:24px}
+.cat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:56px 1fr;gap:4px 16px;align-items:start}
+.cat svg{grid-row:span 2;width:56px;height:56px}
+.cat p{margin:0;color:var(--soft);font-size:16px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.feat figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--navy)}
+.feat img{width:100%;height:100%;aspect-ratio:5/4;object-fit:cover}
+.feat figcaption{position:absolute;inset:auto 0 0 0;padding:28px 16px 14px;background:linear-gradient(#0000,#000a);color:#fff;font-weight:700}
+@media(max-width:600px){.feat{grid-template-columns:1fr}}
+
+/* servicios */
+.serv{background:var(--navy);color:#fff}
+.serv h2{color:var(--sun)}
+.srow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;margin-top:20px}
+.srow div{border-top:4px solid var(--sun);padding-top:16px}
+.srow h3{margin-bottom:6px}
+.srow p{color:#d7dcf3;margin:0}
+
+/* historia */
+.story .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.story img{border-radius:20px;width:100%;aspect-ratio:1;object-fit:cover}
+.story .big{font:800 clamp(64px,10vw,120px)/.9 "Baloo 2",sans-serif;color:var(--red)}
+@media(max-width:760px){.story .in{grid-template-columns:1fr}}
+
+/* opiniones */
+.revs{background:var(--sun);color:var(--navy)}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.score strong{font:800 clamp(56px,8vw,88px)/1 "Baloo 2",sans-serif}
+.stars{color:var(--red);font-size:26px;letter-spacing:2px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.quotes blockquote{margin:0;background:#fff;border-radius:18px;padding:20px;font-size:18px;color:#14204a}
+.quotes cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:#4a5375}
+.revs .note{font-size:14px;margin-top:16px}
+
+/* horario y ubicacion */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.days{list-style:none;padding:0;margin:0 0 16px;border-top:2px solid var(--line)}
+.days li{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:2px solid var(--line)}
+.days li.today{font-weight:700;color:var(--red)}
+.busy{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px;color:var(--soft)}
+.place{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.place>svg{width:100%;height:auto;display:block;background:#cfe7b8}
+.place .txt{padding:20px}
+.addr{font:800 26px/1.1 "Baloo 2",sans-serif;margin-bottom:6px}
+
+/* contacto */
+.contact{background:var(--navy);color:#fff;text-align:center}
+.contact h2{color:var(--sun)}
+.contact .acts{justify-content:center;margin:20px 0}
+.contact .num{font:800 clamp(28px,5vw,40px) "Baloo 2",sans-serif;letter-spacing:.02em}
+.contact p{color:#d7dcf3}.mail{font-size:19px;font-weight:700;overflow-wrap:anywhere}.mail a{color:#fff}.fb{background:#1877f2;color:#fff}
+footer{background:#081342;color:#b9c0dc;font-size:14px;text-align:center;padding:24px 16px 96px}
+
+/* boton flotante */
+.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px #0005}
+.float svg{width:32px;height:32px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="logo" href="#inicio"><img src="img/logo.jpg" alt="" width="40" height="40">Doña <b>Virginia</b></a>
+    <nav aria-label="Secciones">
+      <a href="#productos">Productos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#historia">Historia</a>
+      <a href="#horario">Horario</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="in band" style="padding-block:0">
+    <div style="padding-bottom:clamp(24px,4vw,48px)">
+      <span class="since">Desde 1996</span>
+      <h1>Minimarket Doña Virginia</h1>
+      <p class="lead">El almacén de barrio de Panimávida: frutas y verduras frescas, abarrotes, pan, lácteos, cecinas, bebidas heladas y humitas de temporada. Atendido por su dueña.</p>
+      <div class="status" id="status"><span class="dot"></span><span id="stxt">Abierto todos los días de 08:00 a 20:00</span></div>
+      <div class="acts">
+        <a class="btn wa" href="https://wa.me/56997918510?text=Hola%20Do%C3%B1a%20Virginia%2C%20quer%C3%ADa%20consultar%20por%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.7.7 2.3.8 3.2.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>Escribir por WhatsApp</a>
+        <a class="btn call" href="tel:+56997918510"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>Llamar</a>
+      </div>
+    </div>
+    <figure class="photo" style="margin:0">
+      <img src="img/fachada-hd.jpg" alt="Fachada del Minimarket Doña Virginia de noche, con su letrero y toldo rojo">
+      <figcaption>Aurora 25, Panimávida</figcaption>
+    </figure>
+  </div>
+  <div class="awning" aria-hidden="true"></div>
+</section>
+
+<section class="band" id="productos">
+  <div class="in">
+    <h2>De todo para la casa, a la vuelta de la esquina</h2>
+    <p style="color:var(--soft);max-width:60ch">Lo de todos los días y lo especial de la temporada, sin salir del barrio.</p>
+    <div class="cats" id="cats"></div>
+    <div class="feat">
+      <figure><img src="img/humitas.jpg" alt="Bandejas con humitas recién hechas" loading="lazy"><figcaption>Humitas caseras de temporada</figcaption></figure>
+      <figure><img src="img/fruteria.jpg" alt="Estante con frutas y verduras: lechugas, tomates, plátanos, duraznos, sandías y choclos" loading="lazy"><figcaption>Frutas y verduras frescas</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band serv" id="servicios">
+  <div class="in">
+    <h2>Más que un almacén</h2>
+    <div class="srow">
+      <div><h3>Caja Vecina BancoEstado</h3><p>Deposita, gira y paga sin salir del barrio.</p></div>
+      <div><h3>Pago de cuentas</h3><p>Paga tus servicios básicos aquí mismo.</p></div>
+      <div><h3>Efectivo y tarjetas</h3><p>Paga como te acomode.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band story" id="historia">
+  <div class="in">
+    <img src="img/cocinando.jpg" alt="La señora Virginia preparando humitas en la cocina" loading="lazy">
+    <div>
+      <div class="big">1996</div>
+      <h2>Un negocio familiar, con nombre y apellido</h2>
+      <p>El Minimarket Doña Virginia abrió en 1996 en calle Aurora, en Panimávida. Desde entonces lo atiende su dueña, la señora Virginia que prepara ella misma los productos caseros de cada temporada.</p>
+      <p>Es lo que más destacan quienes nos visitan: buena atención, buenos precios y la seguridad de encontrar lo que se necesita.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band revs" id="opiniones">
+  <div class="in">
+    <h2>Lo que dicen los vecinos</h2>
+    <div class="score"><strong>4,2</strong><span class="stars" aria-label="4,2 de 5 estrellas">★★★★☆</span><span>33 opiniones en Google</span></div>
+    <div class="quotes" id="quotes"></div>
+    <p class="note">Opiniones publicadas en el perfil de Google Maps del negocio.</p>
+  </div>
+</section>
+
+<section class="band" id="horario">
+  <div class="in two">
+    <div>
+      <h2>Horario</h2>
+      <ul class="days" id="days"></ul>
+      <p class="busy">Las horas con más gente suelen ser entre las 17:00 y las 20:00. Si quieres comprar tranquilo, ven en la mañana.</p>
+    </div>
+    <div id="ubicacion">
+      <h2>Ubicación</h2>
+      <div class="place">
+        <svg viewBox="0 0 600 260" role="img" aria-label="Dibujo del local con un marcador de ubicación">
+          <rect width="600" height="260" fill="#bfe0a3"/>
+          <path d="M0 170h600v90H0z" fill="#8c8f99"/>
+          <path d="M0 210h600" stroke="#f4f1e6" stroke-width="5" stroke-dasharray="34 26"/>
+          <path d="M0 160h600v12H0z" fill="#d8d2c4"/>
+          <circle cx="90" cy="96" r="54" fill="#5f9a4a"/><circle cx="60" cy="118" r="36" fill="#4c8a3c"/><rect x="84" y="120" width="12" height="44" fill="#6b4a2e"/>
+          <rect x="190" y="70" width="270" height="92" fill="#f2c33a"/>
+          <rect x="190" y="70" width="270" height="92" fill="#0002" style="clip-path:inset(0 0 0 70%)"/>
+          <path d="M178 92h294l-14 22H192z" fill="#d8261c"/>
+          <path d="M178 92h294" stroke="#fff" stroke-width="3"/>
+          <rect x="250" y="40" width="150" height="34" rx="4" fill="#fff"/>
+          <text x="325" y="63" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#173aa8">Doña Virginia</text>
+          <rect x="300" y="118" width="50" height="44" fill="#0e1d5c"/>
+          <rect x="216" y="122" width="58" height="30" fill="#9fd0f0"/><rect x="376" y="122" width="58" height="30" fill="#9fd0f0"/>
+          <path d="M520 30c-20 0-34 15-34 33 0 26 34 58 34 58s34-32 34-58c0-18-14-33-34-33Z" fill="#d8261c"/>
+          <circle cx="520" cy="63" r="12" fill="#fff"/>
+          <text x="520" y="150" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="17" fill="#14204a">Aurora 25</text>
+        </svg>
+        <div class="txt">
+          <div class="addr">Aurora 25, Panimávida</div>
+          <p style="color:var(--soft);margin:0">Población Aurora.</p>
+          <p style="color:var(--soft)">Comuna de Colbún, Región del Maule.</p>
+          <a class="btn go" href="https://maps.app.goo.gl/i62vNHJn6NunQwsdA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Cómo llegar en Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="in">
+    <h2>¿Tienes una consulta?</h2>
+    <p>Pregunta si llegó el pan, si hay humitas o lo que necesites.</p>
+    <div class="num">+56 9 9791 8510</div>
+    <p class="mail"><a href="mailto:Minimarket.donavirginia@gmail.com">Minimarket.donavirginia@gmail.com</a></p>
+    <div class="acts">
+      <a class="btn wa" href="https://wa.me/56997918510?text=Hola%20Do%C3%B1a%20Virginia%2C%20quer%C3%ADa%20consultar%20por%20" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn go" href="tel:+56997918510">Llamar</a>
+      <a class="btn fb" href="https://www.facebook.com/share/1GaWV3n5Y2/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.7.2-1.1 1.2-1.1H17V2.2c-.4 0-1.5-.2-2.8-.2C11.6 2 10 3.5 10 6.3V8H7v3.5h3V22h4V11.5h2.8l.4-3.5Z"/></svg>Facebook</a>
+    </div>
+    <p>Atendemos solo en el local: no hacemos reparto a domicilio.</p>
+  </div>
+</section>
+
+<footer>Minimarket Doña Virginia · Aurora 25, Panimávida, Colbún · Abierto todos los días de 08:00 a 20:00 · <a href="mailto:Minimarket.donavirginia@gmail.com">Minimarket.donavirginia@gmail.com</a> · <a href="https://www.facebook.com/share/1GaWV3n5Y2/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></footer>
+
+<a class="float" href="https://wa.me/56997918510?text=Hola%20Do%C3%B1a%20Virginia%2C%20quer%C3%ADa%20consultar%20por%20" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.7.7 2.3.8 3.2.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg></a>
+
+<script>
+{
+const ic=(body)=>`<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#ffc928"/>${body}</svg>`;
+const cats=[
+ ["Frutas y verduras frescas","Frescas, como destacan nuestros clientes.",ic('<circle cx="24" cy="32" r="9" fill="#d8261c"/><path d="M24 23q-2-6 4-7" stroke="#2f7d32" stroke-width="3" fill="none"/><path d="M34 40l6-20" stroke="#e67e22" stroke-width="7" stroke-linecap="round"/><path d="M40 20l3-4M40 20l4 0" stroke="#2f7d32" stroke-width="2.5"/>')],
+ ["Abarrotes y aseo","Todo lo de la despensa y los artículos de aseo para la casa.",ic('<rect x="16" y="18" width="12" height="22" rx="2" fill="#173aa8"/><rect x="29" y="24" width="12" height="16" rx="2" fill="#d8261c"/><rect x="18" y="22" width="8" height="6" fill="#fff"/>')],
+ ["Pan","Pan del día para el desayuno y la once.",ic('<ellipse cx="28" cy="32" rx="16" ry="9" fill="#c47a2c"/><path d="M18 30q4-6 6 0M26 28q4-6 6 0M34 30q4-6 6 0" stroke="#f3c27a" stroke-width="2.5" fill="none"/>')],
+ ["Productos de granja","Productos frescos del campo.",ic('<ellipse cx="22" cy="31" rx="8" ry="10" fill="#fff"/><ellipse cx="34" cy="33" rx="8" ry="10" fill="#f5e6cc"/>')],
+ ["Lácteos y cecinas","Leche, quesos y cecinas para la once.",ic('<rect x="17" y="18" width="11" height="22" rx="2" fill="#fff"/><path d="M17 22l5.5-5 5.5 5" fill="#fff"/><rect x="17" y="26" width="11" height="6" fill="#173aa8"/><path d="M30 36l12-8v10H30Z" fill="#f2b632"/><circle cx="36" cy="35" r="1.6" fill="#d89a1c"/>')],
+ ["Botillería","Bebidas y cervezas heladas.",ic('<rect x="22" y="12" width="6" height="8" fill="#173aa8"/><path d="M20 22q0-2 2-2h6q2 0 2 2v20q0 2-2 2h-6q-2 0-2-2Z" fill="#173aa8"/><rect x="20" y="28" width="10" height="7" fill="#fff"/><rect x="33" y="26" width="8" height="18" rx="2" fill="#d8261c"/>')],
+ ["Caseros de temporada","Humitas y otras preparaciones hechas por la señora Virginia.",ic('<path d="M16 34q12-16 24 0q-12 8-24 0Z" fill="#e8c35a"/><path d="M28 24v16M20 32h16" stroke="#5c8a3a" stroke-width="2.5"/>')]
+];
+document.getElementById('cats').innerHTML=cats.map(([t,d,s])=>`<div class="cat">${s}<h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const quotes=[
+ ["Muy buena la atención por parte de la dueña, la sra. Virginia, siempre encontrarás de todo.","Carlos S."],
+ ["Verduras frescas y atendida por su propia dueña.","Hernán M."],
+ ["Negocio de barrio con buen surtido de productos vegetales y todo tipo de bebidas. Venta de pan.","Patricio M."],
+ ["Tiene de todo y muy accesible, lo recomiendo.","Nicolás F."]
+];
+document.getElementById('quotes').innerHTML=quotes.map(([q,a])=>`<blockquote>“${q}”<cite>${a} · Google Maps</cite></blockquote>`).join('');
+
+const names=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+let now=null;
+try{
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Santiago',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ now={d:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(p.weekday),m:(+p.hour)*60+(+p.minute)};
+}catch(e){}
+document.getElementById('days').innerHTML=names.map((n,i)=>`<li class="${now&&now.d===i?'today':''}"><span>${n}${now&&now.d===i?' (hoy)':''}</span><span>08:00 – 20:00</span></li>`).join('');
+if(now){
+ const st=document.getElementById('status'),tx=document.getElementById('stxt');
+ const open=now.m>=480&&now.m<1200;
+ st.classList.add(open?'open':'closed');
+ tx.textContent=open?(now.m>=1140?'Abierto ahora · cierra a las 20:00':'Abierto ahora · hasta las 20:00'):'Cerrado ahora · abre a las 08:00';
+}
+}
+</script>
+</body>
+</html>
