@@ -106,6 +106,14 @@ nav a:hover{background:#ffffff1f}
 .quotes blockquote{margin:0;background:#fff;border-radius:18px;padding:20px;font-size:18px;color:#14204a}
 .quotes cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:#4a5375}
 .revs .note{font-size:14px;margin-top:16px}
+.gbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:24px}
+@media(max-width:760px){.gbox{grid-template-columns:1fr}}
+.gmap{background:#fff;border-radius:18px;overflow:hidden;min-height:300px}
+.gmap iframe{display:block;width:100%;height:100%;min-height:300px;border:0}
+.review{background:var(--navy);color:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.review h3{margin:0;font:800 clamp(24px,3vw,30px)/1.1 "Baloo 2",sans-serif;color:var(--sun)}
+.review p{margin:0;font-size:18px}
+.review .btn{align-self:flex-start;background:var(--sun);color:var(--navy)}
 
 /* horario y ubicacion */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
@@ -177,7 +185,7 @@ footer{background:#081342;color:#b9c0dc;font-size:14px;text-align:center;padding
       <figure><img src="img/frutas.jpg" alt="Estante con cajas de duraznos, damascos, plátanos, tomates, lechugas y brócoli" loading="lazy"><figcaption>Frutas y verduras frescas</figcaption></figure>
       <figure><img src="img/humitas.jpg" alt="Bandejas con humitas recién hechas" loading="lazy"><figcaption>Humitas caseras de temporada</figcaption></figure>
       <figure><img src="img/abarrotes.jpg" alt="Repisas llenas de abarrotes y artículos de aseo" loading="lazy"><figcaption>Abarrotes y aseo</figcaption></figure>
-      <figure><img src="img/huevos.jpg" alt="Bandejas de huevos" loading="lazy"><figcaption>Huevos de granja</figcaption></figure>
+      <figure><img src="img/huevos.jpg" alt="Bandejas de huevos" loading="lazy"><figcaption>Huevos frescos</figcaption></figure>
       <figure><img src="img/bebidas.jpg" alt="Estante con bebidas, jugos y vinos" loading="lazy"><figcaption>Bebidas y botillería</figcaption></figure>
       <figure><img src="img/helados.jpg" alt="Congelador con helados" loading="lazy"><figcaption>Helados</figcaption></figure>
     </div>
@@ -210,8 +218,16 @@ footer{background:#081342;color:#b9c0dc;font-size:14px;text-align:center;padding
 <section class="band revs" id="opiniones">
   <div class="in">
     <h2>Lo que dicen los vecinos</h2>
-    <div class="score"><strong>4,2</strong><span class="stars" aria-label="4,2 de 5 estrellas">★★★★☆</span><span>33 opiniones en Google</span></div>
+    <div class="score"><strong>4,2</strong><span class="stars" aria-label="4,2 de 5 estrellas">★★★★☆</span><span>34 opiniones en Google</span></div>
     <div class="quotes" id="quotes"></div>
+    <div class="gbox">
+      <div class="gmap"><iframe src="https://maps.google.com/maps?q=Minimarket%20Do%C3%B1a%20Virginia%2C%20Aurora%2025%2C%20Panim%C3%A1vida&amp;z=16&amp;hl=es&amp;output=embed" title="Minimarket Doña Virginia en Google Maps, con su calificación y opiniones" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="review">
+        <h3>¿Ya nos visitaste?</h3>
+        <p>A Minimarket Doña Virginia le encantaría recibir tus comentarios. Publica una opinión en nuestro perfil.</p>
+        <a class="btn" href="https://g.page/r/CWOJtvnI95nnEBE/review" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6Z"/></svg>Deja tu opinión en Google</a>
+      </div>
+    </div>
     <p class="note">Opiniones publicadas en el perfil de Google Maps del negocio.</p>
   </div>
 </section>
@@ -265,7 +281,7 @@ const cats=[
  ["Frutas y verduras frescas","Frescas, como destacan nuestros clientes.",ic('<circle cx="24" cy="32" r="9" fill="#d8261c"/><path d="M24 23q-2-6 4-7" stroke="#2f7d32" stroke-width="3" fill="none"/><path d="M34 40l6-20" stroke="#e67e22" stroke-width="7" stroke-linecap="round"/><path d="M40 20l3-4M40 20l4 0" stroke="#2f7d32" stroke-width="2.5"/>')],
  ["Abarrotes y aseo","Todo lo de la despensa y los artículos de aseo para la casa.",ic('<rect x="16" y="18" width="12" height="22" rx="2" fill="#173aa8"/><rect x="29" y="24" width="12" height="16" rx="2" fill="#d8261c"/><rect x="18" y="22" width="8" height="6" fill="#fff"/>')],
  ["Pan","Pan del día para el desayuno y la once.",ic('<ellipse cx="28" cy="32" rx="16" ry="9" fill="#c47a2c"/><path d="M18 30q4-6 6 0M26 28q4-6 6 0M34 30q4-6 6 0" stroke="#f3c27a" stroke-width="2.5" fill="none"/>')],
- ["Productos de granja","Productos frescos del campo.",ic('<ellipse cx="22" cy="31" rx="8" ry="10" fill="#fff"/><ellipse cx="34" cy="33" rx="8" ry="10" fill="#f5e6cc"/>')],
+ ["Productos del campo","Frescos y de temporada.",ic('<ellipse cx="22" cy="31" rx="8" ry="10" fill="#fff"/><ellipse cx="34" cy="33" rx="8" ry="10" fill="#f5e6cc"/>')],
  ["Lácteos y cecinas","Leche, quesos y cecinas para la once.",ic('<rect x="17" y="18" width="11" height="22" rx="2" fill="#fff"/><path d="M17 22l5.5-5 5.5 5" fill="#fff"/><rect x="17" y="26" width="11" height="6" fill="#173aa8"/><path d="M30 36l12-8v10H30Z" fill="#f2b632"/><circle cx="36" cy="35" r="1.6" fill="#d89a1c"/>')],
  ["Botillería","Bebidas y cervezas heladas.",ic('<rect x="22" y="12" width="6" height="8" fill="#173aa8"/><path d="M20 22q0-2 2-2h6q2 0 2 2v20q0 2-2 2h-6q-2 0-2-2Z" fill="#173aa8"/><rect x="20" y="28" width="10" height="7" fill="#fff"/><rect x="33" y="26" width="8" height="18" rx="2" fill="#d8261c"/>')],
  ["Helados","Para los días de calor.",ic('<path d="M21 26h14l-7 18Z" fill="#d89a5a"/><circle cx="24" cy="23" r="6" fill="#f7a8c4"/><circle cx="32" cy="23" r="6" fill="#fff"/><circle cx="28" cy="17" r="6" fill="#8b5a3c"/>')],
